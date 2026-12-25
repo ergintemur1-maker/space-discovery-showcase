@@ -1,0 +1,592 @@
+/* HUD, logbook, report, card, guide. Neutral and quiet; a few words per line. */
+.hud-top {
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 14px 20px;
+}
+
+.hud-left, .hud-right {
+    flex-direction: column;
+}
+
+.hud-right { align-items: flex-end; }
+
+.hud-where { font-size: 18px; color: rgb(230, 230, 230); }
+.hud-time { font-size: 16px; color: rgba(200, 200, 200, 0.8); }
+.hud-stat { font-size: 16px; color: rgba(210, 210, 210, 0.85); }
+
+.hud-buttons {
+    position: absolute;
+    right: 16px; top: 76px;
+    align-items: flex-end;
+}
+
+.hud-row {
+    flex-direction: row;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.hud-btn {
+    font-size: 15px;
+    padding: 3px 9px;
+    margin: 0 2px;
+    border-radius: 4px;
+    color: rgb(215, 215, 215);
+    background-color: rgba(30, 30, 34, 0.8);
+    border-width: 1px;
+    border-color: rgba(90, 90, 96, 0.8);
+}
+
+.hud-btn--on {
+    color: rgb(20, 20, 20);
+    background-color: rgb(225, 225, 225);
+    border-color: rgb(225, 225, 225);
+}
+
+.hud-notice {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 26%;
+    -unity-text-align: middle-center;
+    font-size: 22px;
+    color: rgb(235, 235, 235);
+}
+
+/* The guide (spec §1): one short goal in a small panel at the top; a ring or an edge arrow; lit buttons.
+   The panel sits below the HUD's two button rows (they end near 135px) and wraps, so no window size makes them meet. */
+.guide-panel {
+    position: absolute;
+    top: 148px;
+    left: 0; right: 0;
+    align-items: center;
+}
+
+.guide-line {
+    padding: 8px 18px;
+    border-radius: 8px;
+    background-color: rgba(16, 16, 20, 0.72);
+    border-width: 1px;
+    border-color: rgba(255, 216, 128, 0.45);
+    -unity-text-align: middle-center;
+    white-space: normal;
+    max-width: 620px;
+    font-size: 23px;
+    color: rgb(242, 242, 242);
+}
+
+.guide-skip {
+    margin-top: 4px;
+    padding: 1px 6px;
+    font-size: 13px;
+    color: rgba(215, 215, 215, 0.75);
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.guide-skip:hover { color: rgb(240, 240, 240); }
+
+/* The look line (Plan 5 spec §5): what you look at, in the guide-line look, near the bottom. Clear of the centre,
+   the HUD notice (bottom 26%), the telescope message (bottom 18%) and the mode label (bottom-left, 20px); one line
+   at 20px for the longest wow line. Fades in and out (LookLinePanel sets the 0.25 s opacity transition). */
+.look-panel {
+    position: absolute;
+    bottom: 9%;
+    left: 0; right: 0;
+    align-items: center;
+    opacity: 0;
+}
+
+.look-panel--on { opacity: 1; }
+
+.look-line {
+    padding: 7px 16px;
+    border-radius: 8px;
+    background-color: rgba(16, 16, 20, 0.72);
+    border-width: 1px;
+    border-color: rgba(255, 216, 128, 0.45);
+    -unity-text-align: middle-center;
+    white-space: normal;
+    max-width: 70%;
+    font-size: 20px;
+    color: rgb(242, 242, 242);
+}
+
+.guide-arrows {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+}
+
+.guide-arrow {
+    position: absolute;
+    display: none;
+}
+
+.guide-ring {
+    position: absolute;
+    display: none;
+    border-width: 3px;
+    border-color: rgba(255, 216, 128, 0.9);
+}
+
+.screen-root {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.35);
+}
+
+.screen {
+    padding: 16px 20px;
+    border-radius: 8px;
+    background-color: rgb(20, 20, 22);
+    border-width: 1px;
+    border-color: rgba(120, 120, 120, 0.5);
+}
+
+.screen-head {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.screen-title { font-size: 24px; color: rgb(235, 235, 235); }
+
+.btn {
+    font-size: 17px;
+    padding: 5px 16px;
+    margin: 2px 3px;
+    border-radius: 4px;
+    color: rgb(215, 215, 215);
+    background-color: rgb(48, 48, 52);
+    border-width: 1px;
+    border-color: rgb(70, 70, 74);
+}
+
+.btn--primary {
+    color: rgb(20, 20, 20);
+    background-color: rgb(225, 225, 225);
+    border-color: rgb(225, 225, 225);
+}
+
+.logbook { width: 900px; height: 560px; }
+
+.logbook-body { flex-direction: row; flex-grow: 1; }
+
+.logbook-list {
+    width: 230px;
+    margin-right: 14px;
+    border-right-width: 1px;
+    border-color: rgba(120, 120, 120, 0.4);
+}
+
+.logbook-entry {
+    -unity-text-align: middle-left;
+    font-size: 17px;
+    margin: 2px 8px 2px 0;
+}
+
+.logbook-entry--on {
+    color: rgb(20, 20, 20);
+    background-color: rgb(225, 225, 225);
+}
+
+.logbook-detail { flex-grow: 1; }
+
+/* Logbook filter, Task 4: the list pane (search, sort, place, group buttons, rows), after the approved mockup. */
+.logbook-wide { width: 1000px; height: 640px; }
+.logbook-side {
+    width: 310px;
+    margin-right: 16px;
+    padding-right: 8px;
+    border-right-width: 1px;
+    border-color: rgba(120, 120, 120, 0.4);
+}
+.logbook-search { margin: 0 0 8px 0; font-size: 15px; }
+.logbook-pickers { flex-direction: row; margin-bottom: 8px; }
+.logbook-pick { flex-grow: 1; flex-basis: 0; margin: 0 4px 0 0; font-size: 14px; }
+.logbook-groups { flex-direction: row; flex-wrap: wrap; margin-bottom: 8px; }
+.btn.logbook-group {
+    font-size: 13px;
+    padding: 3px 9px;
+    margin: 0 5px 5px 0;
+    border-radius: 12px;
+    color: rgb(175, 175, 180);
+    background-color: rgb(34, 34, 38);
+    border-color: rgb(62, 62, 66);
+}
+.btn.logbook-group--on { color: rgb(255, 255, 255); background-color: rgb(47, 91, 214); border-color: rgb(47, 91, 214); }
+.logbook-rows { flex-grow: 1; }
+.logbook-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 7px 8px;
+    margin: 0 6px 4px 0;
+    border-radius: 8px;
+    border-width: 0;
+    background-color: rgb(30, 30, 34);
+}
+.logbook-row:hover { background-color: rgb(40, 40, 46); }
+.logbook-row.logbook-entry--on, .logbook-row.logbook-entry--on:hover { background-color: rgb(47, 91, 214); }
+.logbook-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin-right: 10px;
+    border-radius: 11px;
+    background-color: rgb(200, 200, 200);
+}
+.logbook-icon--satellite { border-radius: 4px; border-width: 2px; border-color: rgb(150, 170, 200); background-color: rgb(29, 38, 56); }
+.logbook-icon--event { border-width: 3px; border-color: rgb(200, 96, 56); background-color: rgb(96, 30, 18); }
+.logbook-row-text { flex-grow: 1; flex-shrink: 1; overflow: hidden; }
+.logbook-row-title {
+    font-size: 15px;
+    color: rgb(230, 230, 230);
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.logbook-row-sub { font-size: 12px; color: rgb(150, 150, 156); -unity-text-align: middle-left; }
+.logbook-row-dist { flex-shrink: 0; margin-left: 6px; align-items: flex-end; }
+.logbook-row-dist-num, .logbook-row-dist-unit { font-size: 12px; color: rgb(165, 165, 172); -unity-text-align: middle-right; }
+.logbook-entry--on .logbook-row-title, .logbook-entry--on .logbook-row-dist-num, .logbook-entry--on .logbook-row-dist-unit { color: rgb(255, 255, 255); }
+.logbook-entry--on .logbook-row-sub { color: rgb(219, 228, 255); }
+
+.line-big { font-size: 20px; color: rgb(235, 235, 235); margin-bottom: 6px; }
+.line { font-size: 16px; color: rgb(190, 190, 190); margin-bottom: 3px; }
+.line-dim { font-size: 15px; color: rgb(150, 150, 150); margin-top: 8px; margin-bottom: 2px; }
+
+.obs {
+    margin-bottom: 6px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    background-color: rgba(48, 48, 52, 0.6);
+}
+
+.obs-actions { flex-direction: row; margin-top: 8px; }
+
+/* Task 4 (shape and delete): the logbook's inline delete confirm, under the entry's buttons (like .menu-confirm). */
+.logbook-confirm { margin-top: 10px; padding-top: 8px; border-top-width: 1px; border-color: rgba(120, 120, 120, 0.4); }
+.logbook-confirm-text { white-space: normal; margin-bottom: 4px; }
+
+/* Logbook filter, Task 5: the detail pane (your picture, your looks, tags, notes tiles), after the approved mockup. */
+.logbook-hero {
+    height: 250px;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: rgb(0, 0, 0);
+}
+.logbook-hero-pic { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.logbook-icon.logbook-hero-icon { width: 96px; height: 96px; margin: 0; border-radius: 48px; }
+.logbook-icon--satellite.logbook-hero-icon { border-radius: 12px; border-width: 4px; }
+.logbook-icon--event.logbook-hero-icon { border-width: 8px; }
+.logbook-hero-caption {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: rgb(207, 213, 230);
+    background-color: rgba(0, 0, 0, 0.65);
+}
+.line-big.logbook-title { font-size: 26px; margin: 14px 0 6px 0; -unity-font-style: bold; white-space: normal; }
+.logbook-tags { flex-direction: row; flex-wrap: wrap; }
+.logbook-tag { font-size: 12px; padding: 2px 9px; margin: 0 6px 4px 0; border-radius: 6px; color: rgb(200, 200, 205); background-color: rgb(48, 48, 52); }
+.logbook-tag--kind { color: rgb(201, 168, 255); background-color: rgb(58, 42, 92); }
+.logbook-tag--place { color: rgb(240, 196, 106); background-color: rgb(74, 58, 28); }
+.logbook-line { font-size: 15px; color: rgb(165, 170, 185); margin: 6px 0 2px 0; white-space: normal; }
+.logbook-label { font-size: 14px; -unity-font-style: bold; color: rgb(225, 225, 230); margin: 16px 0 6px 0; }
+.logbook-looks { flex-direction: row; flex-wrap: wrap; }
+.logbook-look { width: 124px; margin: 0 8px 6px 0; align-items: center; }
+.logbook-look-pic, .logbook-look-sketch {
+    width: 124px;
+    height: 70px;
+    border-radius: 8px;
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0);
+    background-color: rgb(0, 0, 0);
+}
+.logbook-look:hover .logbook-look-pic, .logbook-look:hover .logbook-look-sketch { border-color: rgb(70, 70, 74); }
+.look--on .logbook-look-pic, .look--on .logbook-look-sketch,
+.look--on:hover .logbook-look-pic, .look--on:hover .logbook-look-sketch { border-color: rgb(77, 124, 255); }
+.logbook-look-label { font-size: 12px; color: rgb(165, 170, 185); margin-top: 3px; -unity-text-align: middle-center; }
+.logbook-tiles { flex-direction: row; }
+.logbook-tile {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin-right: 8px;
+    padding: 10px 4px;
+    border-radius: 9px;
+    align-items: center;
+    background-color: rgb(30, 30, 34);
+}
+.logbook-tile-value { font-size: 19px; -unity-font-style: bold; color: rgb(235, 235, 235); -unity-text-align: middle-center; }
+.logbook-tile-label { font-size: 11px; color: rgb(150, 150, 156); -unity-text-align: middle-center; }
+.logbook-details { margin-top: 12px; }
+
+.report { width: 460px; }
+
+.report-row { flex-direction: row; align-items: center; margin-bottom: 8px; }
+.report-key { width: 80px; font-size: 16px; color: rgb(170, 170, 170); }
+.report-drop { flex-grow: 1; }
+.report-msg { font-size: 18px; color: rgb(235, 235, 235); margin-top: 8px; min-height: 24px; }
+
+.card { width: 520px; align-items: center; padding: 28px 30px; }
+.card-title { font-size: 28px; color: rgb(240, 240, 240); -unity-text-align: middle-center; margin-bottom: 10px; white-space: normal; }
+.card-line { font-size: 20px; color: rgb(200, 200, 200); -unity-text-align: middle-center; margin-bottom: 18px; white-space: normal; }
+.card-actions { flex-direction: row; }
+
+/* Task 19: star chart, planet tables, shop, encyclopedia */
+.row { flex-direction: row; align-items: center; }
+
+.chart { width: 1100px; height: 660px; }
+.chart-body { flex-direction: row; flex-grow: 1; }
+.chart-map {
+    flex-grow: 1;
+    margin-right: 14px;
+    background-color: rgb(6, 7, 12);
+    border-width: 1px;
+    border-color: rgba(120, 120, 120, 0.5);
+    overflow: hidden;
+}
+.chart-side { width: 230px; }
+.chart-sketch {
+    width: 226px; height: 226px;
+    background-color: rgb(6, 7, 12);
+    border-width: 1px;
+    border-color: rgba(120, 120, 120, 0.5);
+    overflow: hidden;
+}
+.chart-pick { flex-grow: 1; margin-top: 6px; }
+
+.tables { width: 640px; }
+.month-row { justify-content: center; margin-bottom: 8px; }
+.month-label { font-size: 20px; color: rgb(230, 230, 230); width: 200px; -unity-text-align: middle-center; }
+.grid { margin-bottom: 6px; }
+.grid-row { flex-direction: row; align-items: center; height: 26px; padding: 0 6px; }
+.grid-row--head { border-bottom-width: 1px; border-color: rgba(120, 120, 120, 0.6); }
+.grid-row--alt { background-color: rgba(48, 48, 52, 0.45); }
+.grid-cell { font-size: 15px; color: rgb(205, 205, 205); width: 110px; }
+.grid-cell--head { color: rgb(150, 150, 150); }
+.grid-cell--num { -unity-text-align: middle-right; width: 100px; }
+.grid-cell--first { width: 120px; }
+
+.shop { width: 620px; height: 440px; }
+.shop-list { flex-grow: 1; }
+.shop-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 8px;
+    margin-bottom: 4px;
+    border-radius: 4px;
+    background-color: rgba(48, 48, 52, 0.6);
+}
+.shop-name { flex-grow: 1; font-size: 18px; color: rgb(225, 225, 225); }
+.shop-price { width: 90px; font-size: 17px; color: rgb(190, 190, 190); -unity-text-align: middle-right; margin-right: 10px; }
+.shop-row--owned .shop-name, .shop-row--owned .shop-price { color: rgb(120, 120, 120); }
+.confirm-root { background-color: rgba(0, 0, 0, 0.5); }
+.article-title { font-size: 24px; color: rgb(235, 235, 235); margin-bottom: 4px; white-space: normal; }
+.article-line { font-size: 17px; color: rgb(200, 200, 200); margin-bottom: 10px; white-space: normal; }
+.article-text { font-size: 16px; color: rgb(185, 185, 185); white-space: normal; }
+
+/* Plan 3: the Almanac; Plan 6: grouped by date, what / when / where, a bell and Wait until per row */
+.almanac { width: 920px; height: 600px; }
+.almanac-date { font-size: 16px; color: rgb(160, 160, 160); -unity-font-style: bold; margin-top: 8px; margin-bottom: 3px; margin-left: 2px; }
+.almanac-title { flex-grow: 1; flex-shrink: 1; font-size: 18px; color: rgb(225, 225, 225); white-space: normal; margin-right: 8px; }
+.almanac-time { width: 110px; font-size: 16px; color: rgb(200, 200, 200); }
+.almanac-where { width: 190px; font-size: 16px; color: rgb(190, 190, 190); margin-right: 6px; }
+.almanac-bell { width: 112px; padding-left: 4px; padding-right: 4px; }
+.almanac-bell--on {
+    color: rgb(20, 20, 20);
+    background-color: rgb(225, 225, 225);
+    border-color: rgb(225, 225, 225);
+}
+.almanac-go { width: 104px; padding-left: 4px; padding-right: 4px; }
+.almanac-now { font-size: 16px; color: rgb(150, 150, 150); -unity-text-align: middle-center; }
+
+/* Live sky: spot picker (Blue Marble map) and the night gate */
+.livesky { width: 1010px; }
+.livesky-row { flex-direction: row; align-items: center; margin-top: 6px; }
+.livesky-note { margin-left: 10px; margin-top: 0; margin-bottom: 0; }
+.livesky-go { width: 90px; }
+.livesky-map {
+    width: 960px; height: 480px;
+    overflow: hidden;
+    margin-top: 4px;
+    border-width: 1px;
+    border-color: rgb(70, 70, 74);
+    background-color: rgb(8, 10, 16);
+}
+.livesky-map-img {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.livesky-pin {
+    position: absolute;
+    width: 12px; height: 12px;
+    margin-left: -6px; margin-top: -6px;
+    border-radius: 6px;
+    border-width: 2px;
+    border-color: rgb(20, 20, 20);
+    background-color: rgb(255, 214, 90);
+}
+.livesky-coords { width: 220px; margin-bottom: 0; }
+.livesky-label { margin-right: 6px; margin-bottom: 0; }
+.livesky-sky--on {
+    color: rgb(20, 20, 20);
+    background-color: rgb(225, 225, 225);
+    border-color: rgb(225, 225, 225);
+}
+
+/* Plan 4: Wait until… and saved spots */
+.wait-backdrop { justify-content: flex-start; align-items: flex-end; padding-top: 140px; padding-right: 16px; background-color: rgba(0, 0, 0, 0.15); }
+.wait { width: 400px; }
+.wait-list { max-height: 420px; }
+.wait-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 8px;
+    margin-bottom: 3px;
+    border-radius: 4px;
+    background-color: rgba(48, 48, 52, 0.6);
+}
+.wait-label { flex-grow: 1; flex-shrink: 1; min-width: 0; font-size: 17px; color: rgb(225, 225, 225); }
+.wait-when { width: 100px; font-size: 16px; color: rgb(200, 200, 200); -unity-text-align: middle-right; margin-right: 8px; }
+.wait-why { flex-shrink: 0; font-size: 14px; color: rgb(140, 140, 140); -unity-text-align: middle-right; margin-right: 8px; white-space: nowrap; }
+.wait-go { width: 56px; flex-shrink: 0; }
+.wait-row--off .wait-label { color: rgb(130, 130, 130); }
+
+.spots { width: 720px; height: 460px; }
+.spot-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 8px;
+    margin-bottom: 4px;
+    border-radius: 4px;
+    background-color: rgba(48, 48, 52, 0.6);
+}
+.spot-name { width: 280px; font-size: 17px; margin-right: 8px; }
+.spot-state { flex-grow: 1; font-size: 15px; color: rgb(170, 170, 170); }
+.spot-go { width: 56px; }
+.spot-del { width: 76px; }
+.spot-name .unity-base-text-field__input {
+    background-color: rgb(30, 30, 34);
+    color: rgb(225, 225, 225);
+    border-color: rgb(70, 70, 74);
+    border-radius: 3px;
+    padding: 3px 6px;
+}
+
+/* Plan 4: the game menu (Esc) and its pages */
+.menu { width: 300px; padding: 18px 22px; }
+.menu-title { margin-bottom: 10px; -unity-text-align: middle-center; }
+.menu-item { margin: 3px 0; padding: 7px 16px; -unity-text-align: middle-center; }
+.menu-exit { margin-top: 12px; }
+.page-root { background-color: rgba(0, 0, 0, 0.2); }
+
+.howto { width: 760px; height: 440px; }
+.howto-body { flex-direction: row; flex-grow: 1; }
+.howto-topics {
+    width: 220px;
+    margin-right: 18px;
+    padding-right: 12px;
+    border-right-width: 1px;
+    border-color: rgba(120, 120, 120, 0.4);
+}
+.topic { font-size: 16px; padding: 4px 10px; margin: 1px 0; -unity-text-align: middle-left; }
+.topic--on {
+    color: rgb(20, 20, 20);
+    background-color: rgb(225, 225, 225);
+    border-color: rgb(225, 225, 225);
+}
+.howto-page { flex-grow: 1; padding-top: 4px; }
+.page-line { font-size: 18px; color: rgb(205, 205, 205); margin-bottom: 9px; }
+
+.controls { width: 640px; }
+.ctl-row { flex-direction: row; align-items: center; padding: 4px 8px; border-radius: 3px; }
+.ctl-row--alt { background-color: rgba(48, 48, 52, 0.45); }
+.ctl-input { width: 260px; font-size: 16px; color: rgb(235, 235, 235); margin: 0; padding: 0; -unity-text-align: middle-left; }
+.ctl-action { flex-grow: 1; font-size: 16px; color: rgb(190, 190, 190); margin: 0; padding: 0; -unity-text-align: middle-left; }
+
+.goals { width: 460px; }
+.goal-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 8px;
+    margin-bottom: 4px;
+    border-radius: 4px;
+    background-color: rgba(48, 48, 52, 0.6);
+}
+.goal-box {
+    width: 14px; height: 14px;
+    margin-right: 10px;
+    border-radius: 3px;
+    border-width: 1px;
+    border-color: rgb(150, 150, 150);
+}
+.goal-row--done .goal-box { background-color: rgb(225, 225, 225); border-color: rgb(225, 225, 225); }
+.goal-text { flex-grow: 1; font-size: 18px; color: rgb(225, 225, 225); }
+.goal-row--done .goal-text { color: rgb(150, 150, 150); }
+.goal-done { font-size: 15px; color: rgb(150, 150, 150); }
+
+.hud-menu { align-self: flex-start; margin: 6px 0 0 0; }
+
+/* The guide lights the button to press (last, so it wins over .hud-btn and .btn). */
+.guide-glow, .btn.guide-glow, .hud-btn.guide-glow {
+    border-color: rgb(255, 210, 110);
+    color: rgb(255, 236, 190);
+    background-color: rgba(90, 70, 30, 0.85);
+}
+
+/* Plan 5: the mode picker (first pick hides the game behind an opaque backdrop) */
+.mode { width: 380px; padding: 18px 22px; }
+.mode-root--first { background-color: rgb(10, 10, 12); }
+.mode-pick { margin: 8px 0 0 0; padding: 8px 16px; -unity-text-align: middle-center; }
+.mode-line { -unity-text-align: middle-center; margin-top: 3px; }
+.menu-confirm { margin-top: 10px; padding-top: 8px; border-top-width: 1px; border-color: rgba(120, 120, 120, 0.4); }
+.menu-confirm-text { white-space: normal; -unity-text-align: middle-center; margin-bottom: 6px; }
+
+/* Plan 6: Tonight's card, top left under the HUD's place, time and Menu button (they end near 100px). At most 340px
+   wide (rows wrap), so it ends left of the guide line (centred, at most 620px: from about 383px on a 4:3 panel of
+   about 1386px, 490px on 1600px); far above the
+   HUD notice (bottom 26%), the look line (bottom 9%) and the mode label (bottom left). Only the close button takes
+   the pointer (everything else is picking-mode Ignore). */
+.tonight {
+    position: absolute;
+    left: 20px;
+    top: 108px;
+    max-width: 340px;
+    padding: 6px 10px 9px 14px;
+    border-radius: 8px;
+    background-color: rgba(16, 16, 20, 0.72);
+    border-width: 1px;
+    border-color: rgba(120, 120, 120, 0.45);
+    display: none;
+}
+.tonight-head { flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: 3px; }
+.tonight-title { font-size: 17px; color: rgb(235, 235, 235); }
+.tonight-close {
+    margin: 0 0 0 14px;
+    padding: 0 6px;
+    font-size: 17px;
+    color: rgba(215, 215, 215, 0.75);
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+.tonight-close:hover { color: rgb(240, 240, 240); }
+.tonight-row { flex-direction: row; justify-content: space-between; align-items: flex-start; margin-top: 2px; }
+.tonight-line { flex-shrink: 1; font-size: 15px; color: rgb(215, 215, 215); white-space: normal; }
+.tonight-bonus { flex-shrink: 0; min-width: 38px; margin-left: 12px; font-size: 15px; color: rgba(200, 200, 200, 0.85); -unity-text-align: upper-right; }

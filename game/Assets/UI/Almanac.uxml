@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <Style src="Screens.uss" />
+    <ui:VisualElement name="almanac-root" class="screen-root">
+        <ui:VisualElement name="almanac" class="screen almanac">
+            <ui:VisualElement class="screen-head">
+                <ui:Label text="Almanac" class="screen-title" />
+                <ui:Button name="close" text="Close" class="btn" />
+            </ui:VisualElement>
+            <ui:ScrollView name="list" class="shop-list" />
+            <ui:Label text="Local time." class="line-dim" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

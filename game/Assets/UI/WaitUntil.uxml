@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <Style src="Screens.uss" />
+    <ui:VisualElement name="wait-root" class="screen-root wait-backdrop">
+        <ui:VisualElement name="wait" class="screen wait">
+            <ui:VisualElement class="screen-head">
+                <ui:Label text="Wait until…" class="screen-title" />
+                <ui:Button name="close" text="Close" class="btn" />
+            </ui:VisualElement>
+            <ui:ScrollView name="list" class="wait-list" mode="Vertical" horizontal-scroller-visibility="Hidden" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

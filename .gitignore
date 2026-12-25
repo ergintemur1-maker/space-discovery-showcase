@@ -1,0 +1,38 @@
+.superpowers/
+
+# Unity (game/)
+game/Library/
+game/Temp/
+game/Obj/
+game/Build/
+game/Builds/
+game/Logs/
+game/UserSettings/
+game/MemoryCaptures/
+game/*.csproj
+game/*.sln
+game/*.slnx
+game/*.suo
+game/*.user
+
+# core-tests / tools
+core-tests/bin/
+core-tests/obj/
+tools/downloads/
+tools/__pycache__/
+
+# Tycho-2 raw catalogue (fetch: tools/fetch_tycho2.sh; the ReadMe is kept)
+art/sources/tycho2/*.gz
+
+# Blender auto-backups
+*.blend1
+
+# 208 MB glTF buffer; the tree is stored in art/blender/props_lib.blend (re-fetch: python -I art/blender/scripts/fetch_models.py)
+art/models/polyhaven/jacaranda_tree/jacaranda_tree.bin
+
+# Blender render logs
+art/renders/panos/*.txt
+
+# Stray git-lfs hook copies (an install with --path dev/null) and render_scope scratch output
+dev/null/
+art/blender/out/tmp_scope/

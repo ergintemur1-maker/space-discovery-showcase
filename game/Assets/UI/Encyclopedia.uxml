@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <Style src="Screens.uss" />
+    <ui:VisualElement name="encyclopedia-root" class="screen-root">
+        <ui:VisualElement name="encyclopedia" class="screen logbook">
+            <ui:VisualElement class="screen-head">
+                <ui:Label text="Encyclopedia" class="screen-title" />
+                <ui:Button name="close" text="Close" class="btn" />
+            </ui:VisualElement>
+            <ui:VisualElement class="logbook-body">
+                <ui:ScrollView name="list" class="logbook-list" />
+                <ui:ScrollView name="detail" class="logbook-detail" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <ui:VisualElement name="hud" class="hud" picking-mode="Ignore">
+        <ui:VisualElement name="crosshair" class="crosshair" picking-mode="Ignore">
+            <ui:VisualElement class="crosshair-h" picking-mode="Ignore" />
+            <ui:VisualElement class="crosshair-v" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="centre" class="centre" picking-mode="Ignore" />
+        <ui:Label name="message" class="message" picking-mode="Ignore" />
+        <ui:Label name="mode" class="mode" picking-mode="Ignore" />
+        <ui:Label name="prompt" class="prompt" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

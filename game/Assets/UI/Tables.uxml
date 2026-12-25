@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <Style src="Screens.uss" />
+    <ui:VisualElement name="tables-root" class="screen-root">
+        <ui:VisualElement name="tables" class="screen tables">
+            <ui:VisualElement class="screen-head">
+                <ui:Label text="Planet tables" class="screen-title" />
+                <ui:Button name="close" text="Close" class="btn" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row month-row">
+                <ui:Button name="prev" text="◀" class="btn" />
+                <ui:Label name="month" class="month-label" />
+                <ui:Button name="next" text="▶" class="btn" />
+            </ui:VisualElement>
+            <ui:VisualElement name="grid" class="grid" />
+            <ui:Label text="0h UT." class="line-dim" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

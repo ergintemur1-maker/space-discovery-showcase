@@ -1,0 +1,40 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <Style src="Screens.uss" />
+    <ui:VisualElement name="hud-root" class="hud" picking-mode="Ignore">
+        <ui:VisualElement class="hud-top" picking-mode="Ignore">
+            <ui:VisualElement class="hud-left" picking-mode="Ignore">
+                <ui:Label name="where" class="hud-where" picking-mode="Ignore" />
+                <ui:Label name="time" class="hud-time" picking-mode="Ignore" />
+                <ui:Button name="menu" text="Menu (Esc)" class="hud-btn hud-menu" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-right" picking-mode="Ignore">
+                <ui:Label name="money" class="hud-stat" picking-mode="Ignore" />
+                <ui:Label name="reputation" class="hud-stat" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="hud-buttons" picking-mode="Ignore">
+            <ui:VisualElement name="time-row" class="hud-row" picking-mode="Ignore">
+                <ui:Button name="scale1" text="1×" class="hud-btn" />
+                <ui:Button name="scale60" text="60×" class="hud-btn" />
+                <ui:Button name="scale600" text="600×" class="hud-btn" />
+                <ui:Button name="plus1h" text="+1 h" class="hud-btn" />
+                <ui:Button name="night" text="Next night" class="hud-btn" />
+                <ui:Button name="day" text="Daytime" class="hud-btn" />
+                <ui:Button name="wait" text="Wait until…" class="hud-btn" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-row" picking-mode="Ignore">
+                <ui:Button name="logbook" text="Logbook (B)" class="hud-btn" />
+                <ui:Button name="chart" text="Chart" class="hud-btn" />
+                <ui:Button name="tonight" text="Tonight" class="hud-btn" />
+                <ui:Button name="tables" text="Tables" class="hud-btn" />
+                <ui:Button name="almanac" text="Almanac" class="hud-btn" />
+                <ui:Button name="spots" text="Spots" class="hud-btn" />
+                <ui:Button name="shop" text="Shop" class="hud-btn" />
+                <ui:Button name="encyclopedia" text="Encyclopedia" class="hud-btn" />
+                <ui:Button name="live" text="Live sky" class="hud-btn" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="notice" class="hud-notice" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

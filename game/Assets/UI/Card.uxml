@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <Style src="Screens.uss" />
+    <ui:VisualElement name="card-root" class="screen-root">
+        <ui:VisualElement name="card" class="screen card">
+            <ui:Label name="title" class="card-title" />
+            <ui:Label name="line" class="card-line" />
+            <ui:VisualElement class="card-actions">
+                <ui:Button name="more" text="Read more" class="btn btn--primary" />
+                <ui:Button name="close" text="Close" class="btn" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

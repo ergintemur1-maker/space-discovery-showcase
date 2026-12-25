@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <Style src="Screens.uss" />
+    <ui:VisualElement name="spots-root" class="screen-root">
+        <ui:VisualElement name="spots" class="screen spots">
+            <ui:VisualElement class="screen-head">
+                <ui:Label text="Saved spots" class="screen-title" />
+                <ui:Label name="count" class="line" />
+                <ui:Button name="close" text="Close" class="btn" />
+            </ui:VisualElement>
+            <ui:ScrollView name="list" class="shop-list" mode="Vertical" horizontal-scroller-visibility="Hidden" />
+            <ui:Label text="At the telescope, press P to save a spot." class="line-dim" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

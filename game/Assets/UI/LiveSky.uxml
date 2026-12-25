@@ -1,0 +1,46 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <Style src="Screens.uss" />
+    <ui:VisualElement name="livesky-root" class="screen-root">
+        <ui:VisualElement name="livesky" class="screen livesky">
+            <ui:VisualElement class="screen-head">
+                <ui:Label text="Live sky" class="screen-title" />
+                <ui:Button name="close" text="Close" class="btn" />
+            </ui:VisualElement>
+            <ui:Label text="Your own sky, now. Night only." class="line" />
+            <ui:VisualElement name="home" class="livesky-home">
+                <ui:Label name="spot" class="line-big" />
+                <ui:VisualElement class="livesky-row">
+                    <ui:Button name="go" text="Go" class="btn btn--primary livesky-go" />
+                    <ui:Label name="gate" class="line livesky-note" />
+                </ui:VisualElement>
+                <ui:VisualElement class="livesky-row">
+                    <ui:Button name="move" text="Move" class="btn" />
+                    <ui:Label name="move-note" class="line-dim livesky-note" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="picker" class="livesky-picker">
+                <ui:Label name="pick-help" text="Click your town." class="line" />
+                <ui:VisualElement name="map" class="livesky-map">
+                    <ui:VisualElement name="map-img" class="livesky-map-img" picking-mode="Ignore" />
+                    <ui:VisualElement name="pin" class="livesky-pin" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="livesky-row">
+                    <ui:Label name="coords" class="line livesky-coords" />
+                    <ui:Button name="world" text="Whole map" class="btn" />
+                </ui:VisualElement>
+                <ui:VisualElement class="livesky-row">
+                    <ui:Label text="Your sky:" class="line livesky-label" />
+                    <ui:Button name="sky0" text="City centre" class="btn livesky-sky" />
+                    <ui:Button name="sky1" text="Suburb" class="btn livesky-sky" />
+                    <ui:Button name="sky2" text="Village" class="btn livesky-sky" />
+                    <ui:Button name="sky3" text="Dark countryside" class="btn livesky-sky" />
+                </ui:VisualElement>
+                <ui:VisualElement class="livesky-row">
+                    <ui:Button name="set" text="Set my spot" class="btn btn--primary" />
+                    <ui:Label text="Kept on this PC only. One move after 30 days." class="line-dim livesky-note" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

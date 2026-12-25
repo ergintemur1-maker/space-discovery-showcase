@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <Style src="Screens.uss" />
+    <ui:VisualElement name="look-root" class="hud" picking-mode="Ignore">
+        <ui:VisualElement name="look-panel" class="look-panel" picking-mode="Ignore">
+            <ui:Label name="look-line" class="look-line" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

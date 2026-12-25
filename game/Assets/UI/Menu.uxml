@@ -1,0 +1,58 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <Style src="Screens.uss" />
+    <ui:VisualElement name="menu-root" class="screen-root">
+        <ui:VisualElement name="menu" class="screen menu">
+            <ui:Label text="Menu" class="screen-title menu-title" />
+            <ui:Button name="resume" text="Resume" class="btn menu-item btn--primary" />
+            <ui:Button name="howto" text="How to play" class="btn menu-item" />
+            <ui:Button name="controls" text="Controls" class="btn menu-item" />
+            <ui:Button name="goals" text="Goals" class="btn menu-item" />
+            <ui:Button name="tonight" text="Tonight" class="btn menu-item" />
+            <ui:Button name="shop" text="Shop" class="btn menu-item" />
+            <ui:Button name="spots" text="Saved spots" class="btn menu-item" />
+            <ui:Button name="mode" text="Mode" class="btn menu-item" />
+            <ui:Button name="guide" text="Skip guide" class="btn menu-item" />
+            <ui:Button name="newgame" text="New game" class="btn menu-item" />
+            <ui:VisualElement name="newgame-confirm" class="menu-confirm">
+                <ui:Label name="newgame-text" text="Start over? Your current game is kept as a backup." class="line menu-confirm-text" />
+                <ui:Button name="newgame-yes" text="Start over" class="btn menu-item" />
+                <ui:Button name="newgame-no" text="Cancel" class="btn menu-item btn--primary" />
+            </ui:VisualElement>
+            <ui:Button name="exit" text="Exit" class="btn menu-item menu-exit" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="howto-root" class="screen-root page-root">
+        <ui:VisualElement class="screen howto">
+            <ui:VisualElement class="screen-head">
+                <ui:Label text="How to play" class="screen-title" />
+                <ui:Button name="howto-back" text="Back" class="btn" />
+            </ui:VisualElement>
+            <ui:VisualElement class="howto-body">
+                <ui:VisualElement name="howto-topics" class="howto-topics" />
+                <ui:VisualElement class="howto-page">
+                    <ui:Label name="howto-title" class="line-big" />
+                    <ui:VisualElement name="howto-lines" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="controls-root" class="screen-root page-root">
+        <ui:VisualElement class="screen controls">
+            <ui:VisualElement class="screen-head">
+                <ui:Label text="Controls" class="screen-title" />
+                <ui:Button name="controls-back" text="Back" class="btn" />
+            </ui:VisualElement>
+            <ui:VisualElement name="controls-list" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="goals-root" class="screen-root page-root">
+        <ui:VisualElement class="screen goals">
+            <ui:VisualElement class="screen-head">
+                <ui:Label text="Goals" class="screen-title" />
+                <ui:Button name="goals-back" text="Back" class="btn" />
+            </ui:VisualElement>
+            <ui:VisualElement name="goals-list" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

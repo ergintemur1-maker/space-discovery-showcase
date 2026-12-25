@@ -1,0 +1,134 @@
+/* Shared game UI: neutral, quiet, a few words per line. */
+.hud {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+}
+
+.mode {
+    position: absolute;
+    left: 24px;
+    bottom: 20px;
+    font-size: 18px;
+    color: rgba(220, 220, 220, 0.75);
+}
+
+.message {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 18%;
+    -unity-text-align: middle-center;
+    font-size: 22px;
+    color: rgb(235, 235, 235);
+}
+
+.prompt {
+    position: absolute;
+    display: none;
+    font-size: 18px;
+    color: rgb(235, 235, 235);
+    -unity-text-outline-width: 0.4px;
+    -unity-text-outline-color: rgba(0, 0, 0, 0.8);
+}
+
+.crosshair {
+    position: absolute;
+}
+
+.crosshair-h {
+    position: absolute;
+    left: 0; right: 0;
+    top: 50%;
+    height: 1px;
+    background-color: rgba(200, 40, 30, 0.55);
+}
+
+.crosshair-v {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 1px;
+    background-color: rgba(200, 40, 30, 0.55);
+}
+
+.centre {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 10px; height: 10px;
+    margin-left: -5px; margin-top: -5px;
+    border-width: 1px;
+    border-radius: 5px;
+    border-color: rgba(220, 220, 220, 0.35);
+}
+
+.judge-root {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.judge {
+    padding: 18px 22px;
+    border-radius: 8px;
+    background-color: rgba(20, 20, 22, 0.92);
+    border-width: 1px;
+    border-color: rgba(120, 120, 120, 0.5);
+}
+
+.judge-title {
+    font-size: 22px;
+    color: rgb(235, 235, 235);
+    margin-bottom: 12px;
+}
+
+.judge-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.judge-key {
+    width: 90px;
+    font-size: 16px;
+    color: rgb(170, 170, 170);
+}
+
+.judge-options {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.chip {
+    font-size: 16px;
+    padding: 4px 10px;
+    margin: 2px 3px;
+    border-radius: 4px;
+    color: rgb(210, 210, 210);
+    background-color: rgb(48, 48, 52);
+    border-width: 1px;
+    border-color: rgb(70, 70, 74);
+}
+
+.chip--on {
+    color: rgb(20, 20, 20);
+    background-color: rgb(225, 225, 225);
+    border-color: rgb(225, 225, 225);
+}
+
+.judge-hint {
+    font-size: 13px;
+    color: rgb(140, 140, 140);
+    white-space: normal;
+    max-width: 330px;
+    margin: 0 0 4px 90px;
+}
+
+.judge-done {
+    margin-top: 10px;
+    align-self: flex-end;
+    font-size: 17px;
+    padding: 5px 18px;
+    color: rgb(20, 20, 20);
+    background-color: rgb(225, 225, 225);
+    border-radius: 4px;
+}

@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <Style src="Screens.uss" />
+    <ui:VisualElement name="mode-root" class="screen-root mode-root">
+        <ui:VisualElement name="mode" class="screen mode">
+            <ui:VisualElement class="screen-head">
+                <ui:Label name="mode-title" text="Pick a mode" class="screen-title" />
+                <ui:Button name="mode-back" text="Back" class="btn" />
+            </ui:VisualElement>
+            <ui:Button name="pick-easy" text="Easy" class="btn mode-pick" />
+            <ui:Label name="easy-line" class="line mode-line" />
+            <ui:Button name="pick-normal" text="Normal" class="btn mode-pick" />
+            <ui:Label name="normal-line" class="line mode-line" />
+            <ui:Button name="pick-hard" text="Hard" class="btn mode-pick" />
+            <ui:Label name="hard-line" class="line mode-line" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

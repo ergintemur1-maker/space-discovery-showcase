@@ -1,0 +1,32 @@
+{
+    "name": "StarDiscovery.Editor",
+    "rootNamespace": "StarDiscovery.EditorTools",
+    "references": [
+        "StarDiscovery.Game",
+        "StarDiscovery.Core",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.cloud.gltfast",
+            "expression": "0.0.0",
+            "define": "GLTFAST"
+        },
+        {
+            "name": "com.atteneder.gltfast",
+            "expression": "0.0.0",
+            "define": "GLTFAST"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <ui:VisualElement name="judge-root" class="judge-root" picking-mode="Ignore">
+        <ui:VisualElement name="judge" class="judge">
+            <ui:Label text="What did you see?" class="judge-title" />
+            <ui:VisualElement class="judge-row">
+                <ui:Label text="Colour" class="judge-key" />
+                <ui:VisualElement name="colour" class="judge-options" />
+            </ui:VisualElement>
+            <ui:VisualElement class="judge-row">
+                <ui:Label text="Twinkle" class="judge-key" />
+                <ui:VisualElement name="twinkle" class="judge-options" />
+            </ui:VisualElement>
+            <ui:VisualElement class="judge-row">
+                <ui:Label text="Shape" class="judge-key" />
+                <ui:VisualElement name="shape" class="judge-options" />
+            </ui:VisualElement>
+            <ui:Label name="shape-hint" text="" class="judge-hint" />
+            <ui:Button name="done" text="Done" class="judge-done" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

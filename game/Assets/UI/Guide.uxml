@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <Style src="Screens.uss" />
+    <ui:VisualElement name="guide-root" class="hud" picking-mode="Ignore">
+        <ui:VisualElement name="guide-arrows" class="guide-arrows" picking-mode="Ignore" />
+        <ui:VisualElement name="guide-panel" class="guide-panel" picking-mode="Ignore">
+            <ui:Label name="line" class="guide-line" picking-mode="Ignore" />
+            <ui:Button name="skip" text="Skip guide" class="guide-skip" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

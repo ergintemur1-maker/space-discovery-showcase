@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <Style src="Screens.uss" />
+    <ui:VisualElement name="report-root" class="screen-root">
+        <ui:VisualElement name="report" class="screen report">
+            <ui:VisualElement class="screen-head">
+                <ui:Label name="title" text="Report" class="screen-title" />
+                <ui:Button name="close" text="Close" class="btn" />
+            </ui:VisualElement>
+            <ui:VisualElement class="report-row">
+                <ui:Label text="It is a" class="report-key" />
+                <ui:DropdownField name="word" class="report-drop" />
+            </ui:VisualElement>
+            <ui:VisualElement name="name-row" class="report-row">
+                <ui:Label text="Called" class="report-key" />
+                <ui:DropdownField name="name" class="report-drop" />
+            </ui:VisualElement>
+            <ui:Label name="message" class="report-msg" />
+            <ui:Button name="submit" text="Submit" class="btn btn--primary" style="align-self: flex-end;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

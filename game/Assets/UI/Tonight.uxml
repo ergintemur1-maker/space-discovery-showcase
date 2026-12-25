@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <Style src="Screens.uss" />
+    <ui:VisualElement name="tonight-root" class="hud" picking-mode="Ignore">
+        <ui:VisualElement name="tonight" class="tonight" picking-mode="Ignore">
+            <ui:VisualElement class="tonight-head" picking-mode="Ignore">
+                <ui:Label name="tonight-title" class="tonight-title" picking-mode="Ignore" />
+                <ui:Button name="tonight-close" text="×" class="tonight-close" />
+            </ui:VisualElement>
+            <ui:VisualElement name="tonight-rows" class="tonight-rows" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

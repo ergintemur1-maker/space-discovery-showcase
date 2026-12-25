@@ -1,0 +1,40 @@
+{
+    "name": "StarDiscovery.Tests.EditMode",
+    "rootNamespace": "StarDiscovery.Tests",
+    "references": [
+        "StarDiscovery.Game",
+        "StarDiscovery.Core",
+        "StarDiscovery.Editor",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.cloud.gltfast",
+            "expression": "0.0.0",
+            "define": "GLTFAST"
+        },
+        {
+            "name": "com.atteneder.gltfast",
+            "expression": "0.0.0",
+            "define": "GLTFAST"
+        }
+    ],
+    "noEngineReferences": false
+}

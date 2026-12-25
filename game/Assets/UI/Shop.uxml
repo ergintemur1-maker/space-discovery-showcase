@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <Style src="Screens.uss" />
+    <ui:VisualElement name="shop-root" class="screen-root">
+        <ui:VisualElement name="shop" class="screen shop">
+            <ui:VisualElement class="screen-head">
+                <ui:Label text="Shop" class="screen-title" />
+                <ui:Label name="money" class="line" />
+                <ui:Button name="close" text="Close" class="btn" />
+            </ui:VisualElement>
+            <ui:ScrollView name="list" class="shop-list" />
+            <ui:Label name="message" class="report-msg" />
+        </ui:VisualElement>
+        <ui:VisualElement name="confirm-root" class="screen-root confirm-root">
+            <ui:VisualElement class="screen card">
+                <ui:Label name="question" class="card-title" />
+                <ui:VisualElement class="card-actions">
+                    <ui:Button name="yes" text="Yes" class="btn btn--primary" />
+                    <ui:Button name="no" text="No" class="btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
